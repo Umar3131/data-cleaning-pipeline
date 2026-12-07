@@ -1,0 +1,27 @@
+# Virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing cache
+.pytest_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Generated logs
+logs/
+*.log
+
+# Business datasets and generated reports
+data/raw/
+data/processed/
+data/rejected/
+reports/
+
+# IDE settings
+.vscode/
