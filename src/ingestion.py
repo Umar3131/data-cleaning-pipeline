@@ -15,11 +15,24 @@ def load_data(file_path: str | Path) -> pd.DataFrame:
 
     extension = path.suffix.lower()
 
+    identifier_types = {
+        "InvoiceNo": "string",
+        "StockCode": "string",
+        "CustomerID": "string"
+    }
+
     if extension == ".csv":
-        data = pd.read_csv(path)
+        data = pd.read_csv(
+            path,
+            dtype=identifier_types
+        )
 
     elif extension == ".xlsx":
-        data = pd.read_excel(path, engine="openpyxl")
+        data = pd.read_excel(
+            path,
+            engine="openpyxl",
+            dtype=identifier_types
+        )
 
     else:
         raise ValueError(

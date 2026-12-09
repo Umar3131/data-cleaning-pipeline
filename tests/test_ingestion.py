@@ -46,3 +46,37 @@ def test_unsupported_format(tmp_path):
 
     with pytest.raises(ValueError, match="Unsupported file format"):
         load_data(file_path)
+
+
+def test_csv_identifier_preservation(tmp_path):
+    path = tmp_path / "identifiers.csv"
+
+    path.write_text(
+        "InvoiceNo,StockCode,CustomerID\n"
+        "001001,00025,00178",
+        encoding="utf-8"
+    )
+
+    result = load_data(path)
+
+    assert result["InvoiceNo"].iloc[0] == "001001"
+    assert result["StockCode"].iloc[0] == "00025"
+    assert result["CustomerID"].iloc[0] == "00178"
+
+
+def test_excel_identifier_preservation(tmp_path):
+    path = tmp_path / "identifiers.xlsx"
+
+    expected = pd.DataFrame({
+        "InvoiceNo": ["001001"],
+        "StockCode": ["00025"],
+        "CustomerID": ["00178"]
+    })
+
+    expected.to_excel(path, index=False)
+
+    result = load_data(path)
+
+    assert result["InvoiceNo"].iloc[0] == "001001"
+    assert result["StockCode"].iloc[0] == "00025"
+    assert result["CustomerID"].iloc[0] == "00178"
