@@ -1,0 +1,57 @@
+
+pipeline:
+  name: "Online Retail Data Cleaning Pipeline"
+  version: "1.0.0"
+
+schema:
+  required_columns:
+    - InvoiceNo
+    - StockCode
+    - Description
+    - Quantity
+    - InvoiceDate
+    - UnitPrice
+    - CustomerID
+    - Country
+
+  non_nullable_columns:
+    - InvoiceNo
+    - StockCode
+    - Quantity
+    - InvoiceDate
+    - UnitPrice
+
+  numeric_columns:
+    - Quantity
+    - UnitPrice
+
+  datetime_columns:
+    - InvoiceDate
+
+  string_columns:
+    - InvoiceNo
+    - StockCode
+    - Description
+    - CustomerID
+    - Country
+
+cleaning:
+  trim_whitespace: true
+
+  missing_values:
+    CustomerID: warn
+    Description: warn
+    Country: warn
+
+  duplicates:
+    action: warn
+
+  quantity:
+    negative: warn
+    zero: warn
+    extreme_threshold: 10000
+    extreme_action: warn
+
+  unit_price:
+    negative: warn
+    zero: warn
